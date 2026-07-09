@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UpSeek · AI-платформа</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ----- СБРОС И БАЗА (тёмный минимализм) ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0b0e15;
+      color: #e6edf5;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ----- ШАПКА ----- */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 0 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.8rem;
+      letter-spacing: -0.5px;
+    }
+
+    .logo i {
+      font-size: 1.9rem;
+      color: #6b7fc9;
+      background: rgba(60, 80, 150, 0.15);
+      padding: 8px;
+      border-radius: 14px;
+    }
+
+    .logo span {
+      color: #eef4ff;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 34px;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: #9aa7c2;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #d0dbea;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(90, 110, 180, 0.3);
+      color: #c8d4e8;
+      padding: 8px 22px;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+      cursor: default;
+    }
+
+    .btn-outline:hover {
+      background: rgba(90, 110, 180, 0.06);
+      border-color: rgba(90, 110, 180, 0.5);
+    }
+
+    .btn-primary {
+      background: #2a3a6a;
+      border: none;
+      color: white;
+      padding: 10px 30px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.25s;
+      cursor: default;
+      letter-spacing: 0.2px;
+      box-shadow: 0 6px 18px rgba(30, 50, 100, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: #334b82;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 28px rgba(30, 50, 100, 0.4);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* ----- ГЕРОЙ ----- */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 80px 0 50px;
+    }
+
+    .badge {
+      background: rgba(60, 80, 150, 0.12);
+      padding: 6px 22px;
+      border-radius: 60px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #9db2e6;
+      letter-spacing: 0.3px;
+      border: 1px solid rgba(60, 80, 150, 0.15);
+      margin-bottom: 28px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge i {
+      font-size: 0.7rem;
+      color: #6b7fc9;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      font-weight: 700;
+      line-height: 1.1;
+      max-width: 760px;
+      letter-spacing: -1px;
+    }
+
+    .hero h1 .highlight {
+      color: #a0b6f0;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #a2b2cf;
+      max-width: 580px;
+      margin: 24px 0 36px;
+      font-weight: 400;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: #d0dbea;
+      padding: 10px 30px;
+      border-radius: 40px;
+      font-weight: 500;
+      transition: 0.2s;
+      cursor: default;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    /* ----- КНОПКА С ЦЕНОЙ (теперь с курсором) ----- */
+    .btn-price {
+      background: #1f2b4a;
+      border: 1px solid rgba(120, 150, 230, 0.2);
+      color: #eef4ff;
+      padding: 10px 32px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.25s;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.2;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+      border: none;
+      font-family: inherit;
+    }
+
+    .btn-price:hover {
+      background: #28375e;
+      border-color: rgba(120, 150, 230, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .btn-price .price-main {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-price .price-main i {
+      font-size: 0.8rem;
+      color: #8aa3e0;
+    }
+
+    .btn-price .price-sub {
+      font-size: 0.6rem;
+      font-weight: 400;
+      color: #8a9fc9;
+      letter-spacing: 0.2px;
+      margin-top: 1px;
+      opacity: 0.85;
+    }
+
+    /* ----- СТАТИСТИКА ----- */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 56px;
+      margin: 44px 0 16px;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #e6edf5;
+      letter-spacing: -0.3px;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: #889bc0;
+      margin-top: 4px;
+    }
+
+    /* ----- ОСОБЕННОСТИ ----- */
+    .features {
+      padding: 70px 0 40px;
+    }
+
+    .features-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .features-header h2 {
+      font-size: 2.6rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      color: #eef4ff;
+    }
+
+    .features-header h2 span {
+      color: #a0b6f0;
+    }
+
+    .features-header p {
+      color: #a2b2cf;
+      font-size: 1.1rem;
+      max-width: 500px;
+      margin: 14px auto 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 28px;
+    }
+
+    .feature-card {
+      background: rgba(255, 255, 255, 0.015);
+      backdrop-filter: blur(4px);
+      padding: 30px 26px;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      transition: all 0.25s;
+      box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+    }
+
+    .feature-card:hover {
+      background: rgba(255, 255, 255, 0.025);
+      border-color: rgba(90, 110, 180, 0.2);
+      transform: translateY(-4px);
+    }
+
+    .feature-icon {
+      font-size: 2rem;
+      color: #7b90cc;
+      margin-bottom: 16px;
+      display: inline-block;
+      background: rgba(60, 80, 150, 0.08);
+      padding: 12px;
+      border-radius: 16px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #e6edf5;
+    }
+
+    .feature-card p {
+      color: #a7b8d6;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .feature-tag {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 0.75rem;
+      padding: 4px 14px;
+      background: rgba(60, 80, 150, 0.1);
+      border-radius: 40px;
+      color: #9db2e6;
+      font-weight: 500;
+    }
+
+    /* ----- ЦИТАТА ----- */
+    .quote-section {
+      padding: 56px 0 80px;
+      text-align: center;
+    }
+
+    .quote-box {
+      max-width: 680px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.01);
+      padding: 38px 30px;
+      border-radius: 40px;
+      border: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .quote-box i {
+      font-size: 2rem;
+      color: #6b7fc9;
+      opacity: 0.4;
+      margin-bottom: 14px;
+    }
+
+    .quote-box blockquote {
+      font-size: 1.5rem;
+      font-weight: 400;
+      line-height: 1.4;
+      color: #dce5f2;
+    }
+
+    .quote-box blockquote span {
+      color: #a0b6f0;
+    }
+
+    .quote-author {
+      margin-top: 22px;
+      font-size: 0.95rem;
+      color: #889bc0;
+    }
+
+    .quote-author i {
+      font-size: 0.8rem;
+      margin-right: 6px;
+      color: #6b7fc9;
+      opacity: 1;
+    }
+
+    /* ----- ПОДВАЛ ----- */
+    .footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.03);
+      padding: 36px 0 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #d0dbea;
+    }
+
+    .footer-logo i {
+      color: #6b7fc9;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 30px;
+    }
+
+    .footer-links a {
+      color: #889bc0;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: #c8d4e8;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 16px;
+      font-size: 1.1rem;
+    }
+
+    .footer-social a {
+      color: #6a7fa8;
+      transition: color 0.2s;
+    }
+
+    .footer-social a:hover {
+      color: #a0b6f0;
+    }
+
+    .footer-copy {
+      width: 100%;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #4e6188;
+      margin-top: 10px;
+      letter-spacing: 0.2px;
+    }
+
+    /* ============================================================
+       МОДАЛЬНОЕ ОКНО (имитация новой вкладки со строкой ввода)
+       ============================================================ */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: #131a28;
+      border-radius: 28px;
+      max-width: 520px;
+      width: 90%;
+      padding: 40px 36px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+      position: relative;
+      animation: slideUp 0.35s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      background: none;
+      border: none;
+      color: #6a7fa8;
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .modal-close:hover {
+      color: #e6edf5;
+    }
+
+    .modal-icon {
+      font-size: 2.2rem;
+      color: #6b7fc9;
+      margin-bottom: 12px;
+      display: inline-block;
+      background: rgba(60, 80, 150, 0.12);
+      padding: 14px;
+      border-radius: 18px;
+    }
+
+    .modal h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #eef4ff;
+    }
+
+    .modal p {
+      color: #a2b2cf;
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .modal .price-tag {
+      display: inline-block;
+      background: rgba(60, 80, 150, 0.15);
+      padding: 4px 16px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      color: #9db2e6;
+      margin-bottom: 24px;
+      font-weight: 500;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .input-group input {
+      flex: 1;
+      padding: 14px 18px;
+      border-radius: 40px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.03);
+      color: #e6edf5;
+      font-size: 1rem;
+      outline: none;
+      transition: border 0.2s;
+      min-width: 180px;
+      font-family: inherit;
+    }
+
+    .input-group input::placeholder {
+      color: #5a6e94;
+    }
+
+    .input-group input:focus {
+      border-color: rgba(120, 150, 230, 0.3);
+    }
+
+    .input-group .btn-submit {
+      background: #2a3a6a;
+      border: none;
+      color: white;
+      padding: 14px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.25s;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(30, 50, 100, 0.3);
+      font-family: inherit;
+    }
+
+    .input-group .btn-submit:hover {
+      background: #334b82;
+      transform: translateY(-1px);
+    }
+
+    .modal-footer-text {
+      margin-top: 18px;
+      font-size: 0.75rem;
+      color: #5a6e94;
+      text-align: center;
+    }
+
+    .modal-footer-text i {
+      color: #6b7fc9;
+      margin-right: 4px;
+    }
+
+    /* ----- АДАПТИВНОСТЬ ----- */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-wrap: wrap;
+        gap: 14px;
+        justify-content: center;
+      }
+
+      .nav-links {
+        gap: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .nav-actions {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero h1 {
+        font-size: 2.6rem;
+      }
+
+      .hero p {
+        font-size: 1.05rem;
+      }
+
+      .stats {
+        gap: 28px;
+      }
+
+      .features-header h2 {
+        font-size: 2.2rem;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+        margin: 0 auto;
+      }
+
+      .quote-box blockquote {
+        font-size: 1.25rem;
+      }
+
+      .footer {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .modal {
+        padding: 30px 24px;
+      }
+
+      .modal h2 {
+        font-size: 1.4rem;
+      }
+
+      .input-group {
+        flex-direction: column;
+      }
+
+      .input-group .btn-submit {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .btn-primary, .btn-secondary, .btn-outline, .btn-price {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+      }
+
+      .btn-price .price-sub {
+        font-size: 0.55rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ШАПКА -->
+  <header class="navbar">
+    <div class="logo">
+      <i class="fas fa-brain"></i>
+      <span>UpSeek</span>
+    </div>
+    <div class="nav-links">
+      <a href="#">Возможности</a>
+      <a href="#">Решения</a>
+      <a href="#">API</a>
+      <a href="#">Блог</a>
+    </div>
+    <div class="nav-actions">
+      <span class="btn-outline"><i class="far fa-user-circle" style="margin-right: 6px;"></i> Вход</span>
+      <span class="btn-primary">Начать <i class="fas fa-arrow-right" style="margin-left: 8px; font-size: 0.8rem;"></i></span>
+    </div>
+  </header>
+
+  <!-- ГЕРОЙ -->
+  <section class="hero">
+    <div class="badge">
+      <i class="fas fa-sparkles"></i> ИИ нового поколения
+    </div>
+    <h1>
+      Ищите <span class="highlight">смысл</span> <br>с UpSeek
+    </h1>
+    <p>
+      Нейросеть, которая понимает контекст, анализирует данные и помогает принимать решения быстрее.
+      Ваш личный AI-ассистент для работы и творчества.
+    </p>
+    <div class="hero-actions">
+      <!-- КНОПКА С ЦЕНОЙ — ОТКРЫВАЕТ МОДАЛЬНОЕ ОКНО -->
+      <button class="btn-price" id="openModalBtn">
+        <span class="price-main">
+          <i class="fas fa-bolt"></i> Попробовать всего за 9.99$
+        </span>
+        <span class="price-sub">в секунду</span>
+      </button>
+      <span class="btn-secondary"><i class="fas fa-play-circle" style="margin-right: 8px;"></i> Смотреть демо</span>
+    </div>
+
+    <div class="stats">
+      <div class="stat-item">
+        <div class="stat-number">94%</div>
+        <div class="stat-label">точность ответов</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">12K+</div>
+        <div class="stat-label">активных пользователей</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">4.9</div>
+        <div class="stat-label">рейтинг на Capterra</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ОСОБЕННОСТИ -->
+  <section class="features">
+    <div class="features-header">
+      <h2>Создан для <span>будущего</span></h2>
+      <p>Мощные инструменты, которые делают сложное — простым.</p>
+    </div>
+
+    <div class="grid">
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-robot"></i></div>
+        <h3>Глубокое понимание</h3>
+        <p>Обрабатывает естественный язык с учётом нюансов, сленга и профессиональной лексики.</p>
+        <span class="feature-tag">NLP 2.0</span>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-database"></i></div>
+        <h3>Анализ данных</h3>
+        <p>Интеграция с вашими источниками: документы, таблицы, базы знаний — всё в одном месте.</p>
+        <span class="feature-tag">Безопасно</span>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+        <h3>Облачный разум</h3>
+        <p>Доступ к ИИ из любой точки мира. Мгновенные ответы и масштабирование под ваши задачи.</p>
+        <span class="feature-tag">24/7</span>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+        <h3>Конфиденциальность</h3>
+        <p>Ваши данные не используются для обучения. Шифрование end‑to‑end и полный контроль.</p>
+        <span class="feature-tag">GDPR</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЦИТАТА -->
+  <section class="quote-section">
+    <div class="quote-box">
+      <i class="fas fa-quote-left"></i>
+      <blockquote>
+        «UpSeek — это не просто поиск. Это <span>интеллектуальный диалог</span> с данными.»
+      </blockquote>
+      <div class="quote-author">
+        <i class="fas fa-circle-check"></i> Команда UpSeek, 2026
+      </div>
+    </div>
+  </section>
+
+  <!-- ПОДВАЛ -->
+  <footer class="footer">
+    <div class="footer-logo">
+      <i class="fas fa-brain"></i> UpSeek
+    </div>
+    <div class="footer-links">
+      <a href="#">О нас</a>
+      <a href="#">Вакансии</a>
+      <a href="#">Документация</a>
+      <a href="#">Поддержка</a>
+    </div>
+    <div class="footer-social">
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-github"></i></a>
+      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+    <div class="footer-copy">
+      © 2026 UpSeek AI. Все права защищены.
+    </div>
+  </footer>
+
+</div>
+<!-- /container -->
+
+<!-- ============================================================
+     МОДАЛЬНОЕ ОКНО (имитация новой вкладки)
+     ============================================================ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <button class="modal-close" id="closeModalBtn">&times;</button>
+    <div class="modal-icon"><i class="fas fa-credit-card"></i></div>
+    <h2>Подключение UpSeek</h2>
+    <p>Введите ваш email, чтобы начать 7-дневный пробный период.<br>Плата начнётся после активации.</p>
+    <div class="price-tag"><i class="fas fa-bolt" style="margin-right: 6px;"></i> 9.99$ / секунда</div>
+    <div class="input-group">
+      <input type="email" placeholder="ваш@email.com" id="emailInput">
+      <button class="btn-submit" id="submitBtn">Активировать</button>
+    </div>
+    <div class="modal-footer-text">
+      <i class="fas fa-lock"></i> Безопасно · Шифрование end-to-end
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     JAVASCRIPT — управление модальным окном
+     ============================================================ -->
+<script>
+  (function() {
+    const overlay = document.getElementById('modalOverlay');
+    const openBtn = document.getElementById('openModalBtn');
+    const closeBtn = document.getElementById('closeModalBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const emailInput = document.getElementById('emailInput');
+
+    // Открыть модалку
+    function openModal() {
+      overlay.classList.add('active');
+      document.body.style.overflow = 'hidden'; // блокируем скролл
+      emailInput.value = '';
+      emailInput.focus();
+    }
+
+    // Закрыть модалку
+    function closeModal() {
+      overlay.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // Обработчики
+    openBtn.addEventListener('click', openModal);
+
+    closeBtn.addEventListener('click', closeModal);
+
+    // Закрытие по клику на оверлей (фон)
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) {
+        closeModal();
+      }
+    });
+
+    // Закрытие по Escape
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && overlay.classList.contains('active')) {
+        closeModal();
+      }
+    });
+
+    // Обработка отправки (имитация)
+    submitBtn.addEventListener('click', function() {
+      const email = emailInput.value.trim();
+      if (!email) {
+        alert('Пожалуйста, введите ваш email.');
+        return;
+      }
+      if (!email.includes('@') || !email.includes('.')) {
+        alert('Введите корректный email (например, user@example.com)');
+        return;
+      }
+      alert('✅ Спасибо! На ' + email + ' отправлено письмо с инструкциями.\nВаш пробный период активирован.');
+      closeModal();
+    });
+
+    // Отправка по Enter в поле ввода
+    emailInput.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        submitBtn.click();
+      }
+    });
+
+  })();
+</script>
+
+</body>
+</html>
